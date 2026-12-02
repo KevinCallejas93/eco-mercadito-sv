@@ -4,29 +4,55 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#000000" />
-  <title>EcoMercadito SV — Green Software Engineering en iOS</title>
+  <title>EcoMercadito SV — Rescate de Excedentes Alimentarios en iOS</title>
   <style>
     :root {
       --bg: #000000;
       --card: #121212;
-      --border: #222222;
+      --card-elevated: #181818;
+      --border: #242424;
       --green: #22c55e;
       --green-soft: rgba(34, 197, 94, 0.14);
+      --amber: #e6cc99;
       --text: #ffffff;
       --muted: #9ca3af;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       background-color: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       line-height: 1.6;
-      padding: 2rem 1.25rem;
+      padding: 1.5rem 1.25rem 3rem;
     }
-    .container { max-width: 920px; margin: 0 auto; }
+    .container { max-width: 980px; margin: 0 auto; }
+
+    /* Navegación superior */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; }
+    .brand span { color: var(--green); }
+    .nav-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--green); }
+
+    /* Hero */
     header {
       text-align: center;
-      padding: 2.5rem 1rem 3rem;
+      padding: 3rem 1rem 3.25rem;
       border-bottom: 1px solid var(--border);
     }
     .badge {
@@ -34,45 +60,140 @@
       background: var(--green-soft);
       color: var(--green);
       border: 1px solid rgba(34, 197, 94, 0.35);
-      padding: 0.35rem 0.9rem;
+      padding: 0.35rem 0.95rem;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
       margin-bottom: 1rem;
     }
-    h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); letter-spacing: -0.02em; margin-bottom: 0.85rem; }
     h1 span { color: var(--green); }
-    .subtitle { color: var(--muted); max-width: 640px; margin: 0 auto 1.75rem; font-size: 1.05rem; }
+    .subtitle {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 2rem;
+      font-size: 1.05rem;
+    }
+    .cta-group { display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap; }
     .btn {
       display: inline-block;
       background: var(--green);
       color: #000000;
       font-weight: 700;
       text-decoration: none;
-      padding: 0.85rem 1.6rem;
+      padding: 0.85rem 1.5rem;
       border-radius: 10px;
       font-size: 0.95rem;
     }
-    .section { margin-top: 3rem; }
-    .section h2 { font-size: 1.4rem; margin-bottom: 1.25rem; }
-    .grid {
+    .btn-outline {
+      display: inline-block;
+      background: var(--card);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.85rem 1.5rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    /* Secciones generales */
+    .section { margin-top: 3.25rem; }
+    .section-header { margin-bottom: 1.5rem; }
+    .section-header h2 { font-size: 1.5rem; margin-bottom: 0.35rem; }
+    .section-header p { color: var(--muted); font-size: 0.95rem; }
+
+    .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.15rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 1rem;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1.35rem;
+      padding: 1.45rem;
     }
-    .card h3 { color: var(--green); font-size: 1.05rem; margin-bottom: 0.5rem; }
-    .card p { color: var(--muted); font-size: 0.92rem; }
+    .card h3 { color: var(--green); font-size: 1.08rem; margin-bottom: 0.55rem; }
+    .card p { color: var(--muted); font-size: 0.93rem; }
+    .card ul { margin-top: 0.75rem; padding-left: 1.15rem; color: var(--muted); font-size: 0.9rem; }
+    .card li { margin-bottom: 0.4rem; }
+
+    /* Pills de categorías */
+    .pills { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.5rem; }
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .pill span { color: var(--green); margin-right: 0.35rem; }
+
+    /* Mockups ligeros en CSS puro (0 KB imágenes) */
+    .mockup-card {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.25rem;
+    }
+    .mockup-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+      font-size: 0.78rem;
+    }
+    .tag-cat {
+      background: var(--green-soft);
+      color: var(--green);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .tag-time {
+      background: var(--amber);
+      color: #000000;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .mockup-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .mockup-sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 0.85rem; }
+    .price-row { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.85rem; }
+    .price-new { font-size: 1.45rem; font-weight: 800; color: var(--green); }
+    .price-old { font-size: 0.9rem; color: var(--muted); text-decoration: line-through; }
+    .co2-box {
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.55rem 0.8rem;
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+    }
+    .fake-btn {
+      background: var(--green);
+      color: #000000;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0.65rem;
+      border-radius: 9px;
+    }
+
+    /* Métricas */
     .metrics {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 1rem;
-      margin-top: 1.5rem;
     }
     .metric {
       background: var(--card);
@@ -81,8 +202,9 @@
       padding: 1.25rem;
       text-align: center;
     }
-    .metric strong { display: block; font-size: 1.6rem; color: var(--green); }
+    .metric strong { display: block; font-size: 1.55rem; color: var(--green); }
     .metric span { font-size: 0.82rem; color: var(--muted); }
+
     footer {
       margin-top: 4rem;
       padding-top: 1.5rem;
@@ -91,22 +213,140 @@
       color: var(--muted);
       font-size: 0.85rem;
     }
+    footer a { color: var(--green); text-decoration: none; }
   </style>
 </head>
 <body>
   <div class="container">
+    <nav>
+      <div class="brand">EcoMercadito <span>SV</span></div>
+      <div class="nav-links">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#pantallas">Módulos de la App</a>
+        <a href="#arquitectura">Ingeniería Verde (Tema 15)</a>
+        <a href="https://github.com/KevinCallejas93/eco-mercadito-sv" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
+
     <header>
-      <div class="badge">ETPS4 · Tema 15: Green Software Engineering en iOS</div>
-      <h1>EcoMercadito <span>SV</span></h1>
+      <div class="badge">App Nativa iOS · SwiftUI + SwiftData · El Salvador</div>
+      <h1>Rescata alimentos frescos, ahorra dinero y reduce <span>CO₂</span></h1>
       <p class="subtitle">
-        Aplicación nativa iOS (SwiftUI + SwiftData) para el rescate de excedentes alimentarios en El Salvador, diseñada bajo estándares de eficiencia energética y bajo impacto ambiental.
+        <strong>EcoMercadito SV</strong> conecta comercios locales salvadoreños con consumidores para rescatar excedentes alimentarios del día a precios reducidos, operando bajo principios de <em>Green Software Engineering</em> (Tema 15).
       </p>
-      <a class="btn" href="#arquitectura">Explorar Arquitectura Sostenible</a>
+      <div class="cta-group">
+        <a class="btn" href="#como-funciona">Conocer la Aplicación</a>
+        <a class="btn-outline" href="https://github.com/KevinCallejas93/eco-mercadito-sv" target="_blank" rel="noopener">Ver Código Fuente en GitHub</a>
+      </div>
     </header>
 
-    <section class="section">
-      <h2>Métricas de Sostenibilidad del Software</h2>
-      <div class="metrics">
+    <!-- Sección 1: Roles y Flujo de la App -->
+    <section class="section" id="como-funciona">
+      <div class="section-header">
+        <h2>¿Qué puedes hacer dentro de EcoMercadito SV?</h2>
+        <p>La aplicación cuenta con autenticación local por roles y persistencia inmediata en el dispositivo.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>🛒 Modo Consumidor</h3>
+          <p>Encuentra excedentes cercanos en tu municipio sin necesidad de activar rastreo GPS continuo.</p>
+          <ul>
+            <li><strong>Explorar y Filtrar:</strong> Búsqueda por categoría (Panadería, Lácteos, Frutas y Verduras, Comida Preparada, Abarrotes) o municipio.</li>
+            <li><strong>Rescate por Lotes:</strong> Selector de cantidad disponible con cálculo dinámico del total a pagar y kilogramos de CO₂e evitados.</li>
+            <li><strong>Consulta Directa por WhatsApp:</strong> Coordinación inmediata con el comercio mediante enlaces nativos <code>wa.me/</code>.</li>
+            <li><strong>Historial Auditado:</strong> Registro permanente de rescates realizados y métricas ambientales acumuladas en el Perfil.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🏪 Modo Comercio</h3>
+          <p>Permite a tiendas, panaderías y restaurantes publicar excedentes antes del cierre para evitar pérdidas económicas y desperdicio.</p>
+          <ul>
+            <li><strong>Publicación Rápida:</strong> Registro de producto, precio original, precio de rescate, cantidad de unidades y ventana de retiro.</li>
+            <li><strong>Catálogo Geográfico Nacional:</strong> Selectores encadenados con los 14 departamentos y municipios de El Salvador.</li>
+            <li><strong>Control de Inventario:</strong> Descuento automático de unidades conforme los consumidores confirman sus rescates.</li>
+            <li><strong>Contacto Directo:</strong> Vinculación con el número WhatsApp del establecimiento para entrega rápida.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top: 1.5rem;">
+        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 0.6rem;">Categorías disponibles en la app:</p>
+        <div class="pills">
+          <div class="pill"><span>●</span>Panadería</div>
+          <div class="pill"><span>●</span>Frutas y Verduras</div>
+          <div class="pill"><span>●</span>Lácteos</div>
+          <div class="pill"><span>●</span>Comida Preparada</div>
+          <div class="pill"><span>●</span>Abarrotes</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 2: Vista Previa de los Módulos de la App -->
+    <section class="section" id="pantallas">
+      <div class="section-header">
+        <h2>Módulos Principales de la Interfaz iOS</h2>
+        <p>Representación fiel de las vistas nativas desarrolladas en SwiftUI sobre fondo OLED puro (#000000).</p>
+      </div>
+      <div class="grid-3">
+        <div class="mockup-card">
+          <div class="mockup-top">
+            <span class="tag-cat">Frutas y Verduras</span>
+            <span class="tag-time">Retiro hoy · 6:00 PM</span>
+          </div>
+          <div class="mockup-title">Zanahorias Frescas (Lote)</div>
+          <div class="mockup-sub">Tienda Los González • San Salvador</div>
+          <div class="price-row">
+            <span class="price-new">$0.20</span>
+            <span class="price-old">$0.50</span>
+            <span style="font-size: 0.78rem; color: var(--muted);">c/u (7 disp.)</span>
+          </div>
+          <div class="co2-box">♻️ Evita 0.8 kg de CO₂e por unidad</div>
+          <div class="fake-btn">Confirmar Rescate (3) • $0.60</div>
+        </div>
+
+        <div class="mockup-card">
+          <div class="mockup-top">
+            <span class="tag-cat">Panadería</span>
+            <span class="tag-time">-55% DE AHORRO</span>
+          </div>
+          <div class="mockup-title">Bolsa Sorpresa Pan Dulce</div>
+          <div class="mockup-sub">Panadería La Espiga • Santa Tecla</div>
+          <div class="price-row">
+            <span class="price-new">$1.25</span>
+            <span class="price-old">$2.80</span>
+            <span style="font-size: 0.78rem; color: var(--muted);">c/u (4 disp.)</span>
+          </div>
+          <div class="co2-box">♻️ Evita 1.2 kg de CO₂e por unidad</div>
+          <div class="fake-btn">Consultar por WhatsApp</div>
+        </div>
+
+        <div class="mockup-card">
+          <div class="mockup-top">
+            <span class="tag-cat">Perfil &amp; Auditoría</span>
+            <span style="color: var(--green); font-weight: 700;">SwiftData</span>
+          </div>
+          <div class="mockup-title">Mis Rescates &amp; Impacto</div>
+          <div class="mockup-sub">Historial persistente Offline-First</div>
+          <div style="background: #101010; border: 1px solid #222; border-radius: 10px; padding: 0.75rem; margin-bottom: 0.75rem; font-size: 0.84rem;">
+            <div style="display:flex; justify-content:space-between;">
+              <strong>3x Zanahorias</strong>
+              <span style="color: var(--green); font-weight:700;">$0.60</span>
+            </div>
+            <div style="color: var(--muted); font-size: 0.78rem;">Tienda Los González • 2.4 kg CO₂</div>
+          </div>
+          <div class="co2-box" style="margin-bottom:0;">⚡ Auditoría Green iOS Activa</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 3: Ingeniería Verde (Tema 15) -->
+    <section class="section" id="arquitectura">
+      <div class="section-header">
+        <h2>Arquitectura Sostenible: Tema 15 (Green Software Engineering en iOS)</h2>
+        <p>Cada decisión técnica fue diseñada para minimizar el consumo energético de batería, CPU, GPU y red.</p>
+      </div>
+
+      <div class="metrics" style="margin-bottom: 1.5rem;">
         <div class="metric">
           <strong>#000000</strong>
           <span>Modo Oscuro OLED Real</span>
@@ -124,40 +364,40 @@
           <span>Catálogo Local El Salvador (0 GPS)</span>
         </div>
       </div>
-    </section>
 
-    <section class="section" id="arquitectura">
-      <h2>Decisiones de Ingeniería Verde (Tema 15)</h2>
-      <div class="grid">
+      <div class="grid-3">
         <div class="card">
           <h3>1. Ahorro en Pantalla OLED</h3>
           <p>Interfaz nativa en negro puro (#000000) que apaga píxeles individuales en pantallas OLED de iPhone, reduciendo el consumo energético de pantalla.</p>
         </div>
         <div class="card">
-          <h3>2. Vectorización Nativa (SF Symbols)</h3>
-          <p>Eliminación total de assets pesados PNG/JPG. Todos los íconos se renderizan mediante SF Symbols del sistema operativo con peso de descarga casi nulo.</p>
+          <h3>2. Vectorización Nativa</h3>
+          <p>Uso exclusivo de SF Symbols del sistema operativo en lugar de archivos PNG/JPG pesados, logrando un paquete de aplicación ultraligero.</p>
         </div>
         <div class="card">
-          <h3>3. Arquitectura Offline-First</h3>
-          <p>Persistencia local con SwiftData sobre SQLite para usuarios, roles, ofertas y rescates, evitando tráfico constante de red y consumo de servidores en la nube.</p>
+          <h3>3. Persistencia Offline-First</h3>
+          <p>Base de datos local SwiftData sobre SQLite para usuarios, roles, ofertas y rescates, eliminando peticiones redundantes a servidores externos.</p>
         </div>
         <div class="card">
           <h3>4. Cero Rastreo GPS Continuo</h3>
-          <p>Filtrado geográfico mediante selectores encadenados de los 14 departamentos y municipios de El Salvador, evitando activar el chip GPS de alto consumo.</p>
+          <p>Filtrado geográfico mediante selectores encadenados de departamentos y municipios de El Salvador, evitando activar el hardware GPS de alto consumo.</p>
         </div>
         <div class="card">
-          <h3>5. Delegación Nativa (Deep Linking)</h3>
-          <p>Coordinación directa entre consumidor y comercio mediante esquemas nativos <code>wa.me/</code> sin mantener chats ni websockets activos en segundo plano.</p>
+          <h3>5. Delegación Nativa</h3>
+          <p>Coordinación directa entre consumidor y comercio mediante esquemas nativos <code>wa.me/</code> sin mantener sockets activos en segundo plano.</p>
         </div>
         <div class="card">
-          <h3>6. Impacto Ambiental Medible</h3>
-          <p>Cálculo instantáneo de kilogramos de CO₂e evitados por cada lote de alimentos rescatado y registro auditado en el perfil del usuario.</p>
+          <h3>6. Código Reactivo Nativo</h3>
+          <p>Construida 100% en Swift y SwiftUI sin motores híbridos ni dependencias de terceros, optimizando ciclos de CPU y memoria RAM.</p>
         </div>
       </div>
     </section>
 
     <footer>
-      <p>Proyecto Académico · Ingeniería en Sistemas y Computación · Software 4 (ETPS4) — El Salvador</p>
+      <p>
+        Proyecto Académico · Software 4 (ETPS4) — Tema 15: Impacto Ambiental y Desarrollo Sostenible de Aplicaciones iOS ·
+        <a href="https://github.com/KevinCallejas93/eco-mercadito-sv" target="_blank" rel="noopener">Repositorio en GitHub</a>
+      </p>
     </footer>
   </div>
 </body>
