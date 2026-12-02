@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>EcoMercadito SV — Green Software Engineering en iOS</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #121212;
+      --border: #222222;
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --text: #ffffff;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      padding: 2rem 1.25rem;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    header {
+      text-align: center;
+      padding: 2.5rem 1rem 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+    h1 span { color: var(--green); }
+    .subtitle { color: var(--muted); max-width: 640px; margin: 0 auto 1.75rem; font-size: 1.05rem; }
+    .btn {
+      display: inline-block;
+      background: var(--green);
+      color: #000000;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.85rem 1.6rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+    .section { margin-top: 3rem; }
+    .section h2 { font-size: 1.4rem; margin-bottom: 1.25rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem;
+    }
+    .card h3 { color: var(--green); font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .metric {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .metric strong { display: block; font-size: 1.6rem; color: var(--green); }
+    .metric span { font-size: 0.82rem; color: var(--muted); }
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">ETPS4 · Tema 15: Green Software Engineering en iOS</div>
+      <h1>EcoMercadito <span>SV</span></h1>
+      <p class="subtitle">
+        Aplicación nativa iOS (SwiftUI + SwiftData) para el rescate de excedentes alimentarios en El Salvador, diseñada bajo estándares de eficiencia energética y bajo impacto ambiental.
+      </p>
+      <a class="btn" href="#arquitectura">Explorar Arquitectura Sostenible</a>
+    </header>
+
+    <section class="section">
+      <h2>Métricas de Sostenibilidad del Software</h2>
+      <div class="metrics">
+        <div class="metric">
+          <strong>#000000</strong>
+          <span>Modo Oscuro OLED Real</span>
+        </div>
+        <div class="metric">
+          <strong>0 MB</strong>
+          <span>Imágenes Rasterizadas (SF Symbols)</span>
+        </div>
+        <div class="metric">
+          <strong>Offline-First</strong>
+          <span>Persistencia Local SwiftData</span>
+        </div>
+        <div class="metric">
+          <strong>14 Deptos</strong>
+          <span>Catálogo Local El Salvador (0 GPS)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="arquitectura">
+      <h2>Decisiones de Ingeniería Verde (Tema 15)</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>1. Ahorro en Pantalla OLED</h3>
+          <p>Interfaz nativa en negro puro (#000000) que apaga píxeles individuales en pantallas OLED de iPhone, reduciendo el consumo energético de pantalla.</p>
+        </div>
+        <div class="card">
+          <h3>2. Vectorización Nativa (SF Symbols)</h3>
+          <p>Eliminación total de assets pesados PNG/JPG. Todos los íconos se renderizan mediante SF Symbols del sistema operativo con peso de descarga casi nulo.</p>
+        </div>
+        <div class="card">
+          <h3>3. Arquitectura Offline-First</h3>
+          <p>Persistencia local con SwiftData sobre SQLite para usuarios, roles, ofertas y rescates, evitando tráfico constante de red y consumo de servidores en la nube.</p>
+        </div>
+        <div class="card">
+          <h3>4. Cero Rastreo GPS Continuo</h3>
+          <p>Filtrado geográfico mediante selectores encadenados de los 14 departamentos y municipios de El Salvador, evitando activar el chip GPS de alto consumo.</p>
+        </div>
+        <div class="card">
+          <h3>5. Delegación Nativa (Deep Linking)</h3>
+          <p>Coordinación directa entre consumidor y comercio mediante esquemas nativos <code>wa.me/</code> sin mantener chats ni websockets activos en segundo plano.</p>
+        </div>
+        <div class="card">
+          <h3>6. Impacto Ambiental Medible</h3>
+          <p>Cálculo instantáneo de kilogramos de CO₂e evitados por cada lote de alimentos rescatado y registro auditado en el perfil del usuario.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Proyecto Académico · Ingeniería en Sistemas y Computación · Software 4 (ETPS4) — El Salvador</p>
+    </footer>
+  </div>
+</body>
+</html>
